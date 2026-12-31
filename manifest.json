@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "GV Call Assistant",
+  "description": "Local CSV call queue for Google Voice (assisted dialing). No cloud, no API, no subscription.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "sidePanel",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://voice.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://voice.google.com/*"
+      ],
+      "js": [
+        "content/gv-adapter.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  },
+  "action": {
+    "default_title": "GV Call Assistant",
+    "default_icon": {
+      "128": "assets/icons/icon.svg"
+    }
+  },
+  "icons": {
+    "128": "assets/icons/icon.svg"
+  }
+}
