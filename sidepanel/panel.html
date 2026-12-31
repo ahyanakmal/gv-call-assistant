@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GV Call Assistant</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header><h1>GV Call Assistant</h1><span id="health" class="badge">NO SIGNAL</span></header>
+<div id="toast" hidden></div>
+<section id="stats" class="row">
+  <div><b id="sTotal">0</b><small>Total</small></div><div><b id="sQueued">0</b><small>Remaining</small></div>
+  <div><b id="sDone">0</b><small>Done</small></div><div><b id="sReview">0</b><small>Review</small></div>
+</section>
+<section>
+  <div class="label">CURRENT <span id="runState" class="badge">STOPPED</span></div>
+  <div id="current" class="card">
+    <div id="cName" class="big">No active contact</div>
+    <div id="cPhone" class="phone"></div><div id="cMeta" class="muted"></div>
+    <div id="cBlocked" class="warn" hidden></div>
+    <div class="callrow"><span id="callState" class="badge">IDLE</span> <span id="callTimer"></span></div>
+    <div id="callHint" class="muted"></div>
+    <div id="dialBox" class="muted"></div>
+    <div id="prepInfo" class="muted"></div>
+    <div class="btns"><button id="bCopy">Copy number</button><button id="bPrep">Re-prepare</button><button id="bFinished">Call finished</button></div>
+  </div>
+</section>
+<section>
+  <div class="label">RESULT (keys 1-8)</div>
+  <div id="dispo" class="grid"></div>
+  <input id="note" type="text" placeholder="Optional note for this call" maxlength="500">
+</section>
+<section class="btns">
+  <button id="bStart" class="pri">Start</button><button id="bPause">Pause</button><button id="bResume">Resume</button><button id="bStop">Stop</button>
+</section>
+<section>
+  <div class="label">DATA</div>
+  <div class="btns">
+    <label class="fbtn">Import CSV<input id="fCsv" type="file" accept=".csv,text/csv,text/plain" hidden></label>
+    <label class="chk"><input id="chkDnc" type="checkbox"> import as DNC list</label>
+  </div>
+  <div id="report" class="muted"></div>
+  <div class="btns"><button id="bExport">Export results (CSV)</button><button id="bBackup">Backup</button>
+    <label class="fbtn">Restore<input id="fBackup" type="file" accept=".json,application/json" hidden></label></div>
+</section>
+<section>
+  <div class="label">UP NEXT</div><ol id="next"></ol>
+  <input id="search" type="search" placeholder="Search name / phone / company"><div id="results"></div>
+</section>
+<details><summary>Settings</summary>
+  <div class="form">
+    <label>Cooldown between calls (sec)<input id="stCool" type="number" min="0" max="300"></label>
+    <label>Max attempts per contact<input id="stMax" type="number" min="1" max="10"></label>
+    <label>Short-call hint (sec)<input id="stShort" type="number" min="1" max="120"></label>
+    <label>Prepare number via<select id="stMethod"><option value="deeplink">Google Voice link</option><option value="input">Type into dial box</option></select></label>
+    <button id="bSave">Save settings</button>
+    <button id="bDelete" class="danger">Delete ALL data</button>
+  </div>
+</details>
+<details><summary>Diagnostics (send this to me if detection is wrong)</summary><pre id="diag"></pre></details>
+<script src="panel.js"></script>
+</body></html>
